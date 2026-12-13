@@ -257,7 +257,7 @@ export const GUIDES: Record<GuideId, Record<RouteLang, Guide>> = {
       intro: 'Mafia has two problems: it needs a big group, and whoever dies first sits and watches. These nine games keep the lying and the accusations and fix at least one of those. We make the first one, Bunker. The other eight are not ours.',
       sections: [
         {
-          h: 'Small groups: from 3 or 4 players',
+          h: 'Small groups',
           games: [
             { name: 'Bunker', meta: '4–12 players · one phone or paper · no host', body: 'No secret teams. Everyone has a random character and argues for a seat in a shelter that is too small. Pick it when your group likes debating more than hunting for a traitor.' },
             { name: 'Spyfall', meta: '3–8 players · cards · no host', body: 'Everyone knows the location except the spy. You ask each other questions that prove you belong without giving the place away. Rounds last minutes.' },
@@ -305,7 +305,7 @@ export const GUIDES: Record<GuideId, Record<RouteLang, Guide>> = {
       intro: 'Mafia tiene dos problemas: necesita un grupo grande y quien muere primero se queda mirando. Estos nueve juegos mantienen las mentiras y las acusaciones, y arreglan al menos uno de los dos. El primero, Bunker, lo hacemos nosotros. Los otros ocho no son nuestros.',
       sections: [
         {
-          h: 'Grupos pequeños: desde 3 o 4 jugadores',
+          h: 'Grupos pequeños',
           games: [
             { name: 'Bunker', meta: '4–12 jugadores · un móvil o papel · sin narrador', body: 'No hay equipos secretos. Cada uno tiene un personaje al azar y defiende su plaza en un refugio demasiado pequeño. Ideal si a tu grupo le gusta más discutir que buscar al traidor.' },
             { name: 'Spyfall', meta: '3–8 jugadores · cartas · sin narrador', body: 'Todos conocen el lugar menos el espía. Os hacéis preguntas para demostrar que lo sabéis sin delatarlo. Las rondas duran minutos.' },
@@ -353,7 +353,7 @@ export const GUIDES: Record<GuideId, Record<RouteLang, Guide>> = {
       intro: "Loup-garou a deux défauts : il faut être nombreux, et le premier éliminé regarde les autres jouer. Ces neuf jeux gardent les mensonges et les accusations, et corrigent au moins un des deux. Nous éditons le premier, Bunker. Les huit autres ne sont pas de nous.",
       sections: [
         {
-          h: 'Petits groupes : dès 3 ou 4 joueurs',
+          h: 'Petits groupes',
           games: [
             { name: 'Bunker', meta: '4–12 joueurs · un téléphone ou du papier · sans meneur', body: "Pas d'équipes secrètes. Chacun reçoit un personnage au hasard et défend sa place dans un abri trop petit. À choisir si votre groupe préfère débattre plutôt que traquer un traître." },
             { name: 'Spyfall', meta: '3–8 joueurs · cartes · sans meneur', body: "Tout le monde connaît le lieu, sauf l'espion. Vous vous posez des questions pour prouver que vous savez, sans trahir l'endroit. Une manche dure quelques minutes." },
