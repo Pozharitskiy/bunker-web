@@ -11,7 +11,8 @@ export const STUDIO_WORDMARK = ['ONE', 'PHONE', 'GAMES']
 
 export const STUDIO_TAGLINE = 'Party games for one phone and a room full of liars.'
 
-export const STUDIO_EMAIL = 'support@bunkergame.app'
+/** The inbox that works today. support@bunkergame.app needs the domain first. */
+export const STUDIO_EMAIL = 'supportbunker@gmail.com'
 
 export interface Game {
   id: string
@@ -25,6 +26,8 @@ export interface Game {
    *  colour on it comes from the games, which is what the design system's
    *  "neutral background, let the work shine" rule asks for. */
   accent: string
+  /** Background of the game's panel on the studio page. */
+  panel: string
   image: string
   icon: string
   href: string
@@ -32,10 +35,13 @@ export interface Game {
    *  pretending to be live. */
   status: 'live' | 'review'
   storeUrl?: string
+  /** Not announced yet: no panel, no menu item, no sitemap entry. Its support
+   *  and legal pages keep answering, because App Review opens them. */
+  hidden?: boolean
   facts: string[]
 }
 
-export const GAMES: Game[] = [
+const ALL_GAMES: Game[] = [
   {
     id: 'bunker',
     name: 'Bunker',
@@ -44,6 +50,7 @@ export const GAMES: Game[] = [
       'Everyone draws a character they did not choose — a job, a body, a secret — and argues for their own life. Each round the table votes somebody out into the fallout. The last survivors inherit what is left.',
     players: '4–12 players',
     accent: '#f2384f',
+    panel: 'var(--amber)',
     image: '/shots/01.jpg',
     icon: '/app-icon.jpg',
     href: '/bunker',
@@ -59,13 +66,20 @@ export const GAMES: Game[] = [
       'The phone goes round the circle and every living player takes an identical turn — same screen, same seconds — so a role can never be read off how someone played it. The app deals, narrates the night, times the day and counts the votes.',
     players: '4–20 players',
     accent: '#9B6FFF',
+    panel: 'var(--night)',
     image: '/games/mafia-hero.jpg',
     icon: '/games/mafia-icon.png',
     href: '/mafia/support',
     status: 'review',
+    // Delete this line on release day, and set status and storeUrl.
+    hidden: true,
     facts: ['Two full decks', 'Narrated night', 'Replay a bad night'],
   },
 ]
+
+/** What the site shows. */
+export const GAMES = ALL_GAMES.filter(g => !g.hidden)
+export const MAFIA_HIDDEN = ALL_GAMES.some(g => g.id === 'mafia' && g.hidden)
 
 /** The studio's actual working rules — the "about/philosophy" section the
  *  portfolio pattern asks for, written as commitments rather than adjectives. */
@@ -80,18 +94,18 @@ export const PRINCIPLES = [
     n: '02',
     title: 'Nobody sits out to run it',
     body:
-      'The app is the host. It deals the roles, keeps the night honest, runs the clock and counts the votes — so the person who always narrates gets to play for once.',
+      'The app is the host. It deals the cards, runs the clock and counts the votes — so the person who always explains the rules gets to play for once.',
   },
   {
     n: '03',
     title: 'No ads, no accounts, no signal',
     body:
-      'Every game works on a plane and in a basement. Nothing to sign up for, nothing interrupting a round, no data leaving the phone at all.',
+      'Nothing to sign up for and nothing interrupting a round. Play on a plane or in a basement: only building your own world needs a connection.',
   },
   {
     n: '04',
-    title: 'Mistakes are recoverable',
+    title: 'Dinner can interrupt',
     body:
-      'Somebody always taps the wrong name. A game that makes that final is a game people stop playing, so ours can rewind — a turn, or the whole night.',
+      'Somebody calls, or the pizza arrives. The game is saved on the phone, so you pick it up where the argument stopped.',
   },
 ]

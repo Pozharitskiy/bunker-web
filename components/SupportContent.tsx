@@ -13,9 +13,9 @@ export default function SupportContent() {
         <p
           style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.72rem',
+            fontSize: '0.9rem',
             color: 'var(--primary)',
-            letterSpacing: '0.18em',
+            letterSpacing: '0',
             marginBottom: '0.75rem',
           }}
         >
@@ -26,7 +26,7 @@ export default function SupportContent() {
             fontFamily: 'var(--font-display)',
             fontWeight: 900,
             fontSize: 'clamp(1.6rem, 5vw, 2.5rem)',
-            letterSpacing: '0.06em',
+            letterSpacing: '-0.02em',
             color: 'var(--text)',
             marginBottom: '0.75rem',
           }}
@@ -36,7 +36,7 @@ export default function SupportContent() {
         <p
           style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.88rem',
+            fontSize: '1rem',
             color: 'var(--text-muted)',
             maxWidth: '560px',
             lineHeight: 1.8,
@@ -48,7 +48,7 @@ export default function SupportContent() {
         <p
           style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.88rem',
+            fontSize: '1rem',
             color: 'var(--text-muted)',
             maxWidth: '500px',
             lineHeight: 1.8,
@@ -62,7 +62,7 @@ export default function SupportContent() {
       <div
         style={{
           background: 'var(--bg-card)',
-          border: '1px solid rgba(242,56,79,0.3)',
+          border: '2px solid var(--border)',
           borderRadius: '16px',
           padding: '2rem',
           marginBottom: '2.5rem',
@@ -72,28 +72,14 @@ export default function SupportContent() {
           flexWrap: 'wrap',
         }}
       >
-        <div
-          style={{
-            width: '52px',
-            height: '52px',
-            borderRadius: '12px',
-            background: 'rgba(242,56,79,0.12)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            fontSize: '1.4rem',
-          }}
-        >
-          ✉️
-        </div>
+        <img src="/art/surgeon.webp" alt="" width={560} height={1031} style={{ width: 64, flexShrink: 0 }} />
         <div>
           <p
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '0.8rem',
+              fontSize: '1rem',
               fontWeight: 700,
-              letterSpacing: '0.1em',
+              letterSpacing: '0',
               color: 'var(--text)',
               marginBottom: '0.3rem',
             }}
@@ -117,7 +103,7 @@ export default function SupportContent() {
           <p
             style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem',
+              fontSize: '0.9rem',
               color: 'var(--text-muted)',
               marginTop: '0.3rem',
             }}
@@ -133,11 +119,10 @@ export default function SupportContent() {
           style={{
             fontFamily: 'var(--font-display)',
             fontWeight: 700,
-            fontSize: '0.9rem',
-            letterSpacing: '0.12em',
+            fontSize: '1rem',
+            letterSpacing: '0',
             color: 'var(--primary)',
             marginBottom: '1.5rem',
-            textTransform: 'uppercase',
           }}
         >
           {s.faqTitle}
@@ -165,7 +150,7 @@ export default function SupportContent() {
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontWeight: 500,
-                  fontSize: '0.87rem',
+                  fontSize: '1rem',
                   color: 'var(--text)',
                   marginBottom: '0.5rem',
                 }}
@@ -175,7 +160,7 @@ export default function SupportContent() {
               <p
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.82rem',
+                  fontSize: '1rem',
                   color: 'var(--text-muted)',
                   margin: 0,
                   lineHeight: 1.8,
@@ -200,7 +185,7 @@ export default function SupportContent() {
             href={href}
             style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.78rem',
+              fontSize: '0.9rem',
               color: 'var(--text-muted)',
               textDecoration: 'none',
               transition: 'color 0.2s',

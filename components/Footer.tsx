@@ -1,51 +1,52 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useLang } from '@/lib/i18n'
 import { STUDIO_NAME } from '@/lib/studio'
+import { GUIDE_LINKS } from '@/lib/guideLinks'
+import { PATHS, ROUTE_LANGS, pageIdForPath } from '@/lib/seo'
+
+const SIGN_OFF = {
+  en: ['Pass the phone. Trust', 'nobody.'],
+  es: ['Pasa el móvil. No te fíes de', 'nadie.'],
+  fr: ['Passe le téléphone. Ne crois', 'personne.'],
+}
+
+const LANG_NAME = { en: 'English', es: 'Español', fr: 'Français' }
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, routeLang } = useLang()
+  const pageId = pageIdForPath(usePathname())
 
   return (
-    <footer
-      className="relative z-20 w-full"
-      style={{ borderTop: '1px solid var(--border)', background: 'rgba(11,7,16,0.82)' }}
-    >
-      <div className="max-w-5xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <span
-          style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.01em' }}
-        >
-          {STUDIO_NAME}
-        </span>
-
-        <nav className="flex gap-5">
-          {[
-            { href: '/privacy', label: t.footer.privacy },
-            { href: '/terms', label: t.footer.terms },
-            { href: '/support', label: t.footer.support },
-          ].map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                color: 'var(--text-muted)',
-                textDecoration: 'none',
-                transition: 'color 0.2s',
-              }}
-              onMouseEnter={e => ((e.target as HTMLElement).style.color = 'var(--text)')}
-              onMouseLeave={e => ((e.target as HTMLElement).style.color = 'var(--text-muted)')}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)', margin: 0 }}>
-          © {new Date().getFullYear()} {STUDIO_NAME}. {t.footer.rights}
-        </p>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <p className="display display-m" style={{ maxWidth: '10em' }}>{SIGN_OFF[routeLang][0]} <span className="tag">{SIGN_OFF[routeLang][1]}</span></p>
+          {/* Real links, not menu buttons: this is how crawlers find the
+              guides and the translations. */}
+          <div className="footer-lists">
+            <nav aria-label="Guides">
+              {GUIDE_LINKS[routeLang].map(({ id, label }) => (
+                <Link key={id} href={PATHS[id][routeLang]}>{label}</Link>
+              ))}
+            </nav>
+            <nav aria-label="Legal">
+              <Link href="/support">{t.footer.support}</Link>
+              <Link href="/privacy">{t.footer.privacy}</Link>
+              <Link href="/terms">{t.footer.terms}</Link>
+            </nav>
+            {pageId && (
+              <nav aria-label="Language">
+                {ROUTE_LANGS.filter(l => l !== routeLang).map(l => (
+                  <a key={l} href={PATHS[pageId][l]} hrefLang={l} lang={l}>{LANG_NAME[l]}</a>
+                ))}
+              </nav>
+            )}
+          </div>
+        </div>
+        <p className="footer-note">© {new Date().getFullYear()} {STUDIO_NAME}. {t.footer.rights}</p>
       </div>
     </footer>
   )

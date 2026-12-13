@@ -1,48 +1,12 @@
-# Studio Page Overrides
+# One Phone Games site: current look
 
-> **PROJECT:** One Phone Games
-> **Generated:** 2026-11-17 16:11:29
-> **Page Type:** General
+Replaces the earlier generated notes for this site. Source of truth for values: `:root` in `app/globals.css`.
 
-> ⚠️ **IMPORTANT:** Rules in this file **override** the Master file (`design-system/MASTER.md`).
-> Only deviations from the Master are documented here. For all other rules, refer to the Master.
-
----
-
-## Page-Specific Rules
-
-### Layout Overrides
-
-- **Max Width:** 1200px (standard)
-- **Layout:** Full-width sections, centered content
-- **Sections:** 1. Hero (Name/Role), 2. Project Grid (Masonry), 3. About/Philosophy, 4. Contact
-
-### Spacing Overrides
-
-- No overrides — use Master spacing
-
-### Typography Overrides
-
-- No overrides — use Master typography
-
-### Color Overrides
-
-- **Strategy:** Neutral background (let work shine). Text: Black/White. Accent: Minimal.
-
-### Component Overrides
-
-- Avoid: Synchronous third-party scripts
-
----
-
-## Page-Specific Components
-
-- No unique components for this page
-
----
-
-## Recommendations
-
-- Effects: Blinking cursor (500ms opacity loop), typewriter text reveal hook, scanline overlay (repeating lines 0.05 opacity), ASCII art headers, instant color inversion on press (bg-green text-black), haptic on every keystroke, boot sequence splash on launch
-- Performance: Load non-critical scripts async/defer
-- CTA Placement: Project Card Hover + Footer Contact
+- **Idea:** dark ground, loud colour panels, and the clay cast from Bunker doing the talking. Inspired by the structure of smakapps.io; type, art, labels and copy are ours.
+- **Colour:** each game or story beat owns one panel colour. Amber, red and blue are sampled from the art backgrounds, so a picture melts into its panel. Change one and you must change the other.
+- **Type:** Rubik 900 for headings (the face on our store screenshots), Onest for text. Both have Cyrillic. No third family, no italics in headings.
+- **Name tag (`.tag`):** one tilted yellow word per heading at most.
+- **Images:** real game art and real screenshots only. No emoji, no icon sets, no drawn phone frames. Files live in `public/art`.
+- **Buttons:** yellow on dark, dark on colour (`.on-bright`), 54px tall, one line.
+- **Motion:** two floating props in the hero, small hover shifts, nothing hidden until a script runs. All off under reduced motion.
+- **Text on red:** white needs at least 19px bold.

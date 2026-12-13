@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import type { RouteLang } from './seo'
 
 export type Lang = 'en' | 'ru' | 'pl' | 'de' | 'fr' | 'es' | 'it' | 'pt' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar'
 
@@ -48,7 +49,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Vote & Debate', body: 'Convince others you deserve survival. Vote out those you deem unworthy. Every round counts.' },
         { icon: '⚡', title: 'Special Actions', body: "Use unique abilities to peek at others' cards, swap roles, or block votes at critical moments." },
         { icon: '🌍', title: '60+ Unique Events', body: 'Random catastrophe events change the rules mid-game. Adapt or perish.' },
-        { icon: '👥', title: '4–12 Players', body: 'Perfect for parties, game nights, team builds. No extra hardware needed — just phones.' },
+        { icon: '👥', title: '4–12 Players', body: 'Perfect for parties, game nights, team builds. No extra hardware needed — just one phone.' },
       ],
     },
     cta: {
@@ -93,7 +94,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Голосование и дебаты', body: 'Убеди других, что заслуживаешь выжить. Голосуй против тех, кого считаешь недостойным. Каждый раунд важен.' },
         { icon: '⚡', title: 'Особые действия', body: 'Используй уникальные способности: заглядывай в карточки других, меняйся ролями или блокируй голоса в критический момент.' },
         { icon: '🌍', title: '60+ уникальных событий', body: 'Случайные события меняют правила прямо во время игры. Адаптируйся или проиграй.' },
-        { icon: '👥', title: '4–12 игроков', body: 'Идеально для вечеринок, игровых вечеров и корпоративов. Никакого дополнительного оборудования — только телефоны.' },
+        { icon: '👥', title: '4–12 игроков', body: 'Идеально для вечеринок, игровых вечеров и корпоративов. Никакого дополнительного оборудования — только один телефон.' },
       ],
     },
     cta: {
@@ -138,7 +139,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Głosowanie i debata', body: 'Przekonaj innych, że zasługujesz na przeżycie. Głosuj przeciw tym, których uważasz za niegodnych. Każda runda się liczy.' },
         { icon: '⚡', title: 'Specjalne akcje', body: 'Używaj unikalnych zdolności, by podglądać karty innych, zamieniać się rolami lub blokować głosy w krytycznych momentach.' },
         { icon: '🌍', title: '60+ unikalnych wydarzeń', body: 'Losowe zdarzenia katastroficzne zmieniają zasady w trakcie gry. Dostosuj się albo zgiń.' },
-        { icon: '👥', title: '4–12 graczy', body: 'Idealne na imprezy, wieczory gier i team buildingi. Żadnego dodatkowego sprzętu — tylko telefony.' },
+        { icon: '👥', title: '4–12 graczy', body: 'Idealne na imprezy, wieczory gier i team buildingi. Żadnego dodatkowego sprzętu — wystarczy jeden telefon.' },
       ],
     },
     cta: {
@@ -183,7 +184,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Abstimmen & Debattieren', body: 'Überzeuge andere, dass du es verdienst zu überleben. Stimme gegen die ab, die du für unwürdig hältst. Jede Runde zählt.' },
         { icon: '⚡', title: 'Spezialaktionen', body: 'Nutze einzigartige Fähigkeiten: schau in die Karten anderer, tausche Rollen oder blockiere Abstimmungen in kritischen Momenten.' },
         { icon: '🌍', title: '60+ einzigartige Ereignisse', body: 'Zufällige Katastrophenereignisse ändern die Regeln mitten im Spiel. Passe dich an oder geh unter.' },
-        { icon: '👥', title: '4–12 Spieler', body: 'Perfekt für Partys, Spieleabende und Team-Events. Keine zusätzliche Hardware nötig — nur Handys.' },
+        { icon: '👥', title: '4–12 Spieler', body: 'Perfekt für Partys, Spieleabende und Team-Events. Keine zusätzliche Hardware nötig — nur ein Handy.' },
       ],
     },
     cta: {
@@ -228,7 +229,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Vote & Débat', body: "Convainquez les autres que vous méritez de survivre. Éliminez ceux que vous jugez indignes. Chaque tour compte." },
         { icon: '⚡', title: 'Actions spéciales', body: "Utilisez des capacités uniques pour espionner les cartes des autres, échanger des rôles ou bloquer des votes au moment critique." },
         { icon: '🌍', title: '60+ événements uniques', body: "Des événements catastrophiques aléatoires modifient les règles en cours de partie. Adaptez-vous ou périssez." },
-        { icon: '👥', title: '4–12 joueurs', body: "Parfait pour les soirées, les nuits de jeu et les team buildings. Aucun matériel supplémentaire — juste des téléphones." },
+        { icon: '👥', title: '4–12 joueurs', body: "Parfait pour les soirées, les nuits de jeu et les team buildings. Aucun matériel supplémentaire — juste un téléphone." },
       ],
     },
     cta: {
@@ -273,7 +274,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Voto y debate', body: 'Convence a los demás de que mereces sobrevivir. Vota para eliminar a los que consideras indignos. Cada ronda cuenta.' },
         { icon: '⚡', title: 'Acciones especiales', body: 'Usa habilidades únicas para espiar las cartas de otros, intercambiar roles o bloquear votos en momentos críticos.' },
         { icon: '🌍', title: '60+ eventos únicos', body: 'Eventos catastróficos aleatorios cambian las reglas a mitad del juego. Adáptate o perece.' },
-        { icon: '👥', title: '4–12 jugadores', body: 'Perfecto para fiestas, noches de juego y team buildings. Sin hardware adicional — solo teléfonos.' },
+        { icon: '👥', title: '4–12 jugadores', body: 'Perfecto para fiestas, noches de juego y team buildings. Sin hardware adicional — solo un teléfono.' },
       ],
     },
     cta: {
@@ -318,7 +319,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Voto e dibattito', body: 'Convinci gli altri che meriti di sopravvivere. Vota per eliminare chi ritieni indegno. Ogni round conta.' },
         { icon: '⚡', title: 'Azioni speciali', body: "Usa abilità uniche per spiare le carte degli altri, scambiare ruoli o bloccare i voti nei momenti critici." },
         { icon: '🌍', title: '60+ eventi unici', body: 'Eventi catastrofici casuali cambiano le regole a metà partita. Adattati o soccumbi.' },
-        { icon: '👥', title: '4–12 giocatori', body: 'Perfetto per feste, serate di gioco e team building. Nessun hardware aggiuntivo — solo telefoni.' },
+        { icon: '👥', title: '4–12 giocatori', body: 'Perfetto per feste, serate di gioco e team building. Nessun hardware aggiuntivo — solo un telefono.' },
       ],
     },
     cta: {
@@ -363,7 +364,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Votação e debate', body: 'Convença os outros de que merece sobreviver. Vote para eliminar quem considera indigno. Cada rodada conta.' },
         { icon: '⚡', title: 'Ações especiais', body: 'Use habilidades únicas para espiar as cartas dos outros, trocar papéis ou bloquear votos em momentos críticos.' },
         { icon: '🌍', title: '60+ eventos únicos', body: 'Eventos catastróficos aleatórios mudam as regras no meio do jogo. Adapte-se ou pereça.' },
-        { icon: '👥', title: '4–12 jogadores', body: 'Perfeito para festas, noites de jogo e team buildings. Sem hardware adicional — apenas telefones.' },
+        { icon: '👥', title: '4–12 jogadores', body: 'Perfeito para festas, noites de jogo e team buildings. Sem hardware adicional — apenas um telefone.' },
       ],
     },
     cta: {
@@ -408,7 +409,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'Oy & Tartışma', body: 'Diğerlerini hayatta kalmayı hak ettiğine ikna et. Layık görmediğin kişileri oy ile eleyin. Her tur önemli.' },
         { icon: '⚡', title: 'Özel Eylemler', body: "Başkalarının kartlarını gözetlemek, rol değiştirmek veya kritik anlarda oyları engellemek için benzersiz yetenekleri kullan." },
         { icon: '🌍', title: '60+ Benzersiz Olay', body: 'Rastgele felaket olayları oyunun ortasında kuralları değiştirir. Uyum sağla ya da mahvol.' },
-        { icon: '👥', title: '4–12 Oyuncu', body: 'Partiler, oyun geceleri ve takım etkinlikleri için mükemmel. Ek donanıma gerek yok — sadece telefonlar.' },
+        { icon: '👥', title: '4–12 Oyuncu', body: 'Partiler, oyun geceleri ve takım etkinlikleri için mükemmel. Ek donanıma gerek yok — sadece bir telefon.' },
       ],
     },
     cta: {
@@ -453,7 +454,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: '投票与辩论', body: '说服他人你值得生存。投票淘汰你认为不配的人。每一轮都至关重要。' },
         { icon: '⚡', title: '特殊行动', body: '使用独特能力窥视他人的牌、交换角色，或在关键时刻阻止投票。' },
         { icon: '🌍', title: '60+ 独特事件', body: '随机灾难事件在游戏途中改变规则。适应或灭亡。' },
-        { icon: '👥', title: '4–12 名玩家', body: '适合派对、游戏之夜和团建活动。无需额外硬件——只需手机。' },
+        { icon: '👥', title: '4–12 名玩家', body: '适合派对、游戏之夜和团建活动。无需额外硬件——只需一部手机。' },
       ],
     },
     cta: {
@@ -498,7 +499,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: '投票と討論', body: '自分が生き残るに値することを他のプレイヤーに納得させろ。不相応と判断した者に投票せよ。毎ラウンドが勝負だ。' },
         { icon: '⚡', title: '特殊アクション', body: '他のプレイヤーのカードをのぞき見する、役割を交換する、投票を阻止するなど独自の能力を活用せよ。' },
         { icon: '🌍', title: '60以上のユニークなイベント', body: 'ランダムな災害イベントがゲーム途中でルールを変える。適応するか、滅びるか。' },
-        { icon: '👥', title: '4〜12人でプレイ', body: 'パーティ、ゲームナイト、チームビルディングに最適。追加ハードウェア不要——スマホだけでOK。' },
+        { icon: '👥', title: '4〜12人でプレイ', body: 'パーティ、ゲームナイト、チームビルディングに最適。追加ハードウェア不要——スマホ1台だけでOK。' },
       ],
     },
     cta: {
@@ -543,7 +544,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: '투표와 토론', body: '자신이 생존할 자격이 있음을 설득하라. 불합격이라 생각하는 자에게 투표하라. 모든 라운드가 중요하다.' },
         { icon: '⚡', title: '특수 행동', body: '다른 플레이어의 카드를 엿보거나, 역할을 교환하거나, 결정적 순간에 투표를 차단하는 고유 능력을 활용하라.' },
         { icon: '🌍', title: '60개 이상의 독특한 이벤트', body: '무작위 재난 이벤트가 게임 중반에 규칙을 바꾼다. 적응하거나 소멸하거나.' },
-        { icon: '👥', title: '4~12명 플레이', body: '파티, 게임 나이트, 팀 빌딩에 완벽. 추가 하드웨어 불필요 — 스마트폰만 있으면 됩니다.' },
+        { icon: '👥', title: '4~12명 플레이', body: '파티, 게임 나이트, 팀 빌딩에 완벽. 추가 하드웨어 불필요 — 스마트폰 한 대만 있으면 됩니다.' },
       ],
     },
     cta: {
@@ -588,7 +589,7 @@ export const translations: Record<Lang, Translations> = {
         { icon: '🗳️', title: 'التصويت والنقاش', body: 'أقنع الآخرين بأنك تستحق البقاء. صوّت لإقصاء من تراه غير جدير. كل جولة مهمة.' },
         { icon: '⚡', title: 'إجراءات خاصة', body: 'استخدم قدرات فريدة للاطلاع على بطاقات الآخرين، أو تبادل الأدوار، أو حظر الأصوات في اللحظات الحاسمة.' },
         { icon: '🌍', title: '60+ حدث فريد', body: 'أحداث كارثية عشوائية تغير القواعد في منتصف اللعبة. تكيّف أو انهزم.' },
-        { icon: '👥', title: '4–12 لاعبًا', body: 'مثالية للحفلات وليالي الألعاب وفعاليات الفريق. لا حاجة لأجهزة إضافية — فقط الهواتف.' },
+        { icon: '👥', title: '4–12 لاعبًا', body: 'مثالية للحفلات وليالي الألعاب وفعاليات الفريق. لا حاجة لأجهزة إضافية — هاتف واحد يكفي.' },
       ],
     },
     cta: {
@@ -636,23 +637,28 @@ export const langLabels: { code: Lang; label: string }[] = [
 
 interface LangContextValue {
   lang: Lang
+  /** The language of the URL itself, whatever the reader switched to. */
+  routeLang: RouteLang
   setLang: (l: Lang) => void
   t: Translations
 }
 
 const LangContext = createContext<LangContextValue>({
   lang: 'en',
+  routeLang: 'en',
   setLang: () => {},
   t: translations.en,
 })
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en')
+export function LangProvider({ children, routeLang = 'en' }: { children: ReactNode; routeLang?: RouteLang }) {
+  const [lang, setLangState] = useState<Lang>(routeLang)
 
   useEffect(() => {
+    // A translated URL already says which language it is in.
+    if (routeLang !== 'en') return
     const saved = localStorage.getItem('bunker-lang') as Lang | null
     if (saved && translations[saved]) setLangState(saved)
-  }, [])
+  }, [routeLang])
 
   const setLang = (l: Lang) => {
     setLangState(l)
@@ -660,7 +666,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LangContext.Provider value={{ lang, setLang, t: translations[lang] }}>
+    <LangContext.Provider value={{ lang, routeLang, setLang, t: translations[lang] }}>
       {children}
     </LangContext.Provider>
   )
