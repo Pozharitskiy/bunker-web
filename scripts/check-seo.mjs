@@ -4,7 +4,11 @@
  * and working internal links. Build and start the site first, then:
  *   npm run check:seo                       (http://localhost:3100)
  *   npm run check:seo -- https://host       (a deployed copy)
+ * Built with NEXT_PUBLIC_SITE_URL, a local run also checks that the old
+ * address forwards every page to the new one.
  */
+import http from 'node:http'
+
 const base = (process.argv[2] || 'http://localhost:3100').replace(/\/$/, '')
 const problems = []
 const bad = (path, msg) => problems.push(`${path}: ${msg}`)
@@ -74,8 +78,22 @@ if (!paths.includes('/mafia/support')) {
 const missing = await get('/es/no-such-page')
 if (missing.status !== 404) bad('/es/no-such-page', `status ${missing.status}, expected 404`)
 
+const OLD_HOST = 'bunker-web-sigma.vercel.app'
+const site = new URL(xml.match(/<loc>([^<]+)/)[1]).origin
+if (base.startsWith('http://localhost')) {
+  const moved = new URL(site).host !== OLD_HOST
+  for (const path of ['/', '/privacy', '/terms', '/bunker', '/mafia/support']) {
+    const res = await new Promise((ok, fail) =>
+      http.get(base + path, { headers: { host: OLD_HOST } }, r => { r.resume(); ok(r) }).on('error', fail))
+    if (moved) {
+      const to = res.headers.location
+      if (res.statusCode !== 308 || !to || new URL(to).href !== new URL(path, site).href) bad(path, `old address answers ${res.statusCode} ${to}`)
+    } else if (res.statusCode !== 200) bad(path, `old address answers ${res.statusCode}`)
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log(`SEO check passed: ${paths.length} pages, ${hreflang.size} with translations, ${links.size} links`)
+console.log(`SEO check passed: ${paths.length} pages, ${hreflang.size} with translations, ${links.size} links, ${site}`)

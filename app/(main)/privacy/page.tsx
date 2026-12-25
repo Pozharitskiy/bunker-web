@@ -1,3 +1,4 @@
+import { STUDIO_EMAIL } from '@/lib/studio'
 import type { Metadata } from 'next'
 import LegalPageHeader from '@/components/LegalPageHeader'
 
@@ -113,7 +114,7 @@ export default function PrivacyPage() {
             <li>Opt out of analytics collection (contact us)</li>
           </ul>
           <p style={{ marginTop: '0.75rem' }}>
-            To exercise these rights, email us at <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>.
+            To exercise these rights, email us at <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>.
           </p>
         </Section>
 
@@ -143,7 +144,7 @@ export default function PrivacyPage() {
         <Section title="11. Contact Us">
           <p>
             Questions about this policy? Contact us:<br />
-            <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>
+            <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>
           </p>
         </Section>
       </div>

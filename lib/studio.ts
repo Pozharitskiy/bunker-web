@@ -11,7 +11,8 @@ export const STUDIO_WORDMARK = ['ONE', 'PHONE', 'GAMES']
 
 export const STUDIO_TAGLINE = 'Party games for one phone and a room full of liars.'
 
-/** The inbox that works today. support@bunkergame.app needs the domain first. */
+/** The inbox that works today, used on every page. An address on our own
+ *  domain needs mail forwarding first. */
 export const STUDIO_EMAIL = 'supportbunker@gmail.com'
 
 export interface Game {

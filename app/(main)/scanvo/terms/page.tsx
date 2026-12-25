@@ -1,3 +1,4 @@
+import { STUDIO_EMAIL } from '@/lib/studio'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -151,7 +152,7 @@ export default function ScanvoTermsPage() {
         <Section title="13. Contact">
           <p>
             Questions about these Terms?<br />
-            <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>
+            <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>
           </p>
         </Section>
       </div>

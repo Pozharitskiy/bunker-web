@@ -1,3 +1,4 @@
+import { STUDIO_EMAIL } from '@/lib/studio'
 import type { Metadata } from 'next'
 import LegalPageHeader from '@/components/LegalPageHeader'
 
@@ -113,7 +114,7 @@ export default function TermsPage() {
         <Section title="11. Contact">
           <p>
             Questions about these Terms? Contact us:<br />
-            <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>
+            <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>
           </p>
         </Section>
       </div>

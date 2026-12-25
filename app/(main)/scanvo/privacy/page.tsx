@@ -1,3 +1,4 @@
+import { STUDIO_EMAIL } from '@/lib/studio'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -134,7 +135,7 @@ export default function ScanvoPrivacyPage() {
             Since we do not collect personal data, there is no data held by us to access, correct, or delete. To remove all app data, simply delete Scanvo from your device.
           </p>
           <p style={{ marginTop: '0.75rem' }}>
-            For questions, email: <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>
+            For questions, email: <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>
           </p>
         </Section>
 
@@ -147,7 +148,7 @@ export default function ScanvoPrivacyPage() {
         <Section title="10. Contact">
           <p>
             Questions about this policy?<br />
-            <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>
+            <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>
           </p>
         </Section>
       </div>

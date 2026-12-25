@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { MAFIA_HIDDEN } from '@/lib/studio'
+import { MAFIA_HIDDEN, STUDIO_EMAIL } from '@/lib/studio'
 
 export const metadata: Metadata = {
   robots: MAFIA_HIDDEN ? { index: false } : undefined,
@@ -134,7 +134,7 @@ export default function MafiaTermsPage() {
 
         <Section title="10. Contact">
           <p>
-            <a href="mailto:support@bunkergame.app" style={{ color: 'var(--primary)' }}>support@bunkergame.app</a>
+            <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'var(--primary)' }}>{STUDIO_EMAIL}</a>
           </p>
         </Section>
       </div>
