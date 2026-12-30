@@ -11,6 +11,22 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bunker-web
 export const APP_STORE_ID = '6766305541'
 export const APP_STORE_URL = `https://apps.apple.com/app/bunker-survival-party-game/id${APP_STORE_ID}`
 
+/** Apple's provider token for the developer account; not a secret. */
+const APP_STORE_PROVIDER = '128864103'
+
+/** Store link that App Store Connect counts under the campaign the visitor
+ *  arrived with (`utm_source`), or null when there is no usable campaign. */
+export function campaignStoreUrl(href: string, search: string): string | null {
+  const campaign = new URLSearchParams(search).get('utm_source')
+  if (!campaign || !/^[\w-]{1,30}$/.test(campaign)) return null
+  const url = new URL(href)
+  if (url.host !== 'apps.apple.com') return null
+  url.searchParams.set('pt', APP_STORE_PROVIDER)
+  url.searchParams.set('ct', campaign)
+  url.searchParams.set('mt', '8')
+  return url.toString()
+}
+
 /** Languages with their own indexable URLs. The other ones in lib/i18n only
  *  swap text in the browser, which search engines never see. */
 export const ROUTE_LANGS = ['en', 'es', 'fr'] as const

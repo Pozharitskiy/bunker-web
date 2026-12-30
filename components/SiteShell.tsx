@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
+import CampaignLinks from '@/components/CampaignLinks'
 import { LangProvider } from '@/lib/i18n'
 import { fontVariables } from '@/lib/fonts'
 import type { RouteLang } from '@/lib/seo'
@@ -15,6 +16,7 @@ export default function SiteShell({ lang, children }: { lang: RouteLang; childre
           <NavBar />
           <main className="min-h-screen">{children}</main>
           <Footer />
+          <CampaignLinks />
         </LangProvider>
       </body>
     </html>
