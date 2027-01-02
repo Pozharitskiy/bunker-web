@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { STUDIO_NAME } from './studio'
+import { campaignFrom } from './analytics'
 
 /**
  * The one place the public address lives. Canonicals, hreflang, the sitemap
@@ -17,8 +18,8 @@ const APP_STORE_PROVIDER = '128864103'
 /** Store link that App Store Connect counts under the campaign the visitor
  *  arrived with (`utm_source`), or null when there is no usable campaign. */
 export function campaignStoreUrl(href: string, search: string): string | null {
-  const campaign = new URLSearchParams(search).get('utm_source')
-  if (!campaign || !/^[\w-]{1,30}$/.test(campaign)) return null
+  const campaign = campaignFrom(search)
+  if (!campaign) return null
   const url = new URL(href)
   if (url.host !== 'apps.apple.com') return null
   url.searchParams.set('pt', APP_STORE_PROVIDER)
